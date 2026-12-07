@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Huerta en casa</title><meta name="description" content="Calendario de siembra mensual para tu huerta.">
+<style>
+:root{--bg:#eef3e6;--verde:#2f5d3a;--tierra:#6b4a2f;--ink:#1f2a1f;--fruto:#c8442e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+main{max-width:640px;margin:auto;padding:8vh 1.3rem}
+h1{font:800 clamp(2.2rem,8vw,4rem)/1.05 system-ui;color:var(--verde);margin:0 0 .6rem}
+p.lead{font-size:1.1rem;max-width:44ch}
+label{display:block;font-weight:700;margin:2rem 0 .4rem}
+select{width:100%;padding:.8rem;font-size:1rem;border:2px solid var(--verde);border-radius:8px;background:#fff}
+select:focus-visible{outline:3px solid var(--fruto);outline-offset:2px}
+ul{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:.7rem}
+li{background:#fff;border-left:6px solid var(--verde);padding:.9rem 1rem;border-radius:6px}
+li strong{color:var(--tierra)}li span{display:block;color:#4b5a4b;font-size:.95rem}
+</style></head><body><main>
+<h1>¿Qué siembro este mes?</h1><p class="lead">Elige un mes y mira qué plantas puedes sembrar en una huerta de clima templado.</p>
+<label for="mes">Mes</label><select id="mes"></select><ul id="lista" aria-live="polite"></ul><p id="total" style="color:#4b5a4b"></p><p><a href="../" style="color:#2f5d3a">Volver al inicio</a></p></main>
+<script>
+const meses=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const datos={
+0:[["Tomate","Siembra en semillero; trasplanta en 5 semanas."],["Albahaca","Siembra directa con sol pleno."]],
+1:[["Zanahoria","Siembra directa en suelo suelto."],["Lechuga","Prefiere sombra parcial."]],
+2:[["Espinaca","Germina rápido con clima fresco."],["Rábano","Cosecha en 30 días."]],
+3:[["Cebolla","Siembra en almácigo."],["Arveja","Necesita tutor."]],
+4:[["Ajo","Planta los dientes con la punta hacia arriba."],["Haba","Resiste el frío."]],
+5:[["Cilantro","Siembra escalonada cada 15 días."],["Remolacha","Aclara las plántulas."]],
+6:[["Repollo","Siembra en semillero."],["Perejil","Germina lento; ten paciencia."]],
+7:[["Pimentón","Siembra en semillero con calor."],["Calabacín","Deja 1 m entre plantas."]],
+8:[["Maíz","Siembra en bloques para polinizar."],["Frijol","Siembra directa junto al maíz."]],
+9:[["Pepino","Necesita riego constante."],["Tomate cherry","Siembra en semillero."]],
+10:[["Lechuga","Siembra en sombra parcial."],["Cebollín","Se cosecha todo el año."]],
+11:[["Acelga","Tolera bien el frío."],["Zanahoria","Siembra directa en suelo suelto."]]};
+const sel=document.getElementById("mes"),ul=document.getElementById("lista");
+meses.forEach((m,i)=>sel.add(new Option(m,i)));sel.value=new Date().getMonth();
+function pintar(){document.getElementById("total").textContent=datos[sel.value].length+" plantas recomendadas en "+meses[sel.value]+".";ul.innerHTML=datos[sel.value].map(([n,t])=>`<li><strong>${n}</strong><span>${t}</span></li>`).join("")}
+sel.addEventListener("change",pintar);pintar();
+</script></body></html>
